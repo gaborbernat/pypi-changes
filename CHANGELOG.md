@@ -2,6 +2,24 @@
 
 <!-- towncrier release notes start -->
 
+<a name="release-1-7-7"></a>
+
+## 1.7.7 (2026-12-14)
+
+<a name="release-1-7-7-performance"></a>
+
+### Performance
+
+- Defer unused package imports on Python 3.15 to reduce startup time
+  ([#316](https://github.com/gaborbernat/pypi-changes/pull/316)) by [@gaborbernat](https://github.com/gaborbernat).
+
+<a name="release-1-7-7-packaging"></a>
+
+### Packaging
+
+- Distribution packagers can set `PYTHON_SBOM_DISABLE=1` to build wheels without installing `python-sbom`
+  ([#330](https://github.com/gaborbernat/pypi-changes/pull/330)) by [@gaborbernat](https://github.com/gaborbernat).
+
 <a name="release-1-7-6"></a>
 
 ## 1.7.6 (2026-11-18)
