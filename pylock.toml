@@ -1810,7 +1810,7 @@ sha256 = "d0dae1f74bb273b534770cb4cccb6bb78735540afdb03c2146f4e19dcd412560"
 
 [[packages]]
 name = "release-creator"
-version = "4.4.0"
+version = "4.4.1"
 marker = "\"release-news\" in dependency_groups or \"release-notes\" in dependency_groups or \"release-prepare\" in dependency_groups"
 requires-python = ">=3.15"
 dependencies = [
@@ -1824,22 +1824,22 @@ dependencies = [
 index = "https://pypi.org/simple/"
 
 [packages.sdist]
-name = "release_creator-4.4.0.tar.gz"
-upload-time = 2026-11-02T21:44:48.475063+00:00
-url = "https://files.pythonhosted.org/packages/d8/cf/8f376cc925c26fa5434d327ba03f4ed709b80d2077edda865fc3b2fe1940/release_creator-4.4.0.tar.gz"
-size = 171450
+name = "release_creator-4.4.1.tar.gz"
+upload-time = 2026-12-14T03:32:40.426359+00:00
+url = "https://files.pythonhosted.org/packages/05/7e/98525ede3921ee8e97b9f458c446350ac2e48b618b52713fce357e9d24c5/release_creator-4.4.1.tar.gz"
+size = 171879
 
 [packages.sdist.hashes]
-sha256 = "263d518ddee6371fa13d25bd07f7b5af0fa7a6e421b16f1e8143b0a9443bc84d"
+sha256 = "6a58437cf2a452c8ef6bf8d795195f9b87ece2a07eb4bc57fc33a6d4381dfd19"
 
 [[packages.wheels]]
-name = "release_creator-4.4.0-py3-none-any.whl"
-upload-time = 2026-11-02T21:44:47.195366+00:00
-url = "https://files.pythonhosted.org/packages/7b/29/6f2a3158b082b3bf8a94eb93662d80b4db4212abea0fc1fae07ac9a043da/release_creator-4.4.0-py3-none-any.whl"
-size = 54784
+name = "release_creator-4.4.1-py3-none-any.whl"
+upload-time = 2026-12-14T03:32:39.031084+00:00
+url = "https://files.pythonhosted.org/packages/ad/38/e6260b501314adf8d7ea3890aa3afaec042dbdd8eee0ded55cfc227f66cd/release_creator-4.4.1-py3-none-any.whl"
+size = 54788
 
 [packages.wheels.hashes]
-sha256 = "560ed208cca0dc53bc227878e5596e3e26e44fa277658c5d0dc662901d95f8cb"
+sha256 = "b318faa4d44dda519b410b55f264efb2184132a07a0db4f8c74532b214531f22"
 
 [[packages]]
 name = "requests"
@@ -2582,7 +2582,6 @@ command-line = [
     "--all-groups",
     "--all-extras",
     "--no-cache",
-    "--upgrade",
 ]
 input-path = "pyproject.toml"
 mode = "universal"
@@ -2593,6 +2592,6 @@ platforms = [
 
 [tool.nab.validation]
 version = 1
-all-inputs-sha256 = "cf08ae2cfb540807d2835da819e0d5c6493478163bf3d4313021f0ea62e8a64b"
-selection-inputs-sha256 = "6f2c34f16515f5408a940981e80692237ba2b01cd2ebe2322e9881f38c21700f"
-contents-sha256 = "690fa095def7ab307e1db47e4011b4ee29e326e4af8d78c4dd86f58e6f176154"
+all-inputs-sha256 = "4692c6fa5d0964dedf58bef5374ca62fa298b579c36ecfd61f04ce8e0005cf5a"
+selection-inputs-sha256 = "d140231f46c3ebb3a43addfb910aadb937f14253c3e41183b2fecf7dfaa2611d"
+contents-sha256 = "72b1cdc884a1a8a72735c2791745332a723d94e689e32269ae42d9e946f01aec"
