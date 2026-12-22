@@ -116,10 +116,10 @@ class _HelpFormatter(ArgumentDefaultsHelpFormatter):
 class _Python(Action):
     def __call__(
         self,
-        parser: ArgumentParser,  # ruff:ignore[unused-method-argument]  # argparse passes every action its parser
+        parser: ArgumentParser,  # ruff:ignore[unused-method-parameter]  # argparse passes every action its parser
         namespace: Namespace,
         values: str | Sequence[str] | None,
-        option_string: str | None = None,  # ruff:ignore[unused-method-argument]  # unused for a positional argument
+        option_string: str | None = None,  # ruff:ignore[unused-method-parameter]  # unused for a positional argument
     ) -> None:
         if values is None:
             return
