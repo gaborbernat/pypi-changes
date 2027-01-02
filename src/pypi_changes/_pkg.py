@@ -56,10 +56,17 @@ class Package:
             for version, releases in self.info["releases"].items()
             if (available := next((release for release in releases if not release.get("yanked")), None)) is not None
         }
-        if not candidates:  # every release was yanked, so there is nothing to upgrade to
+        if not candidates:  # None means no release data, so still name the newest release when all are yanked
             return next(iter(self.info["releases"].values()))[0]
-        stable = (release for version, release in candidates.items() if _is_stable(version))
+        stable = (release for version, release in candidates.items() if self._is_stable(version))
         return next(stable, next(iter(candidates.values())))
+
+    @staticmethod
+    def _is_stable(version: str) -> bool:
+        try:
+            return not Version(version).is_prerelease  # development releases count as pre-releases
+        except InvalidVersion:
+            return False
 
     @property
     def current_release(self) -> Release:
@@ -70,13 +77,6 @@ class Package:
     @property
     def version(self) -> str:
         return self.dist.version
-
-
-def _is_stable(version: str) -> bool:
-    try:
-        return not Version(version).is_prerelease  # development releases count as pre-releases
-    except InvalidVersion:
-        return False
 
 
 __all__ = [
