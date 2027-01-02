@@ -217,10 +217,10 @@ remote version if outdated. Major version bumps appear in bold red; minor/patch 
 with `.dist-info` or `.egg-info` directories). It then fetches each package's release history from the
 [PyPI JSON API](https://warehouse.pypa.io/api-reference/json/) in parallel, using a thread pool controlled by `--jobs`.
 
-Releases are sorted by semantic version. The latest stable release (excluding dev and pre-releases) is selected for
-comparison against the installed version. When a release has no uploaded artifacts (common for some yanked or
-placeholder versions), a synthesized timestamp is generated internally for sorting purposes but is not displayed to the
-user.
+Releases are sorted by semantic version. The latest stable release (excluding dev and pre-releases, and releases whose
+files are all yanked) is selected for comparison against the installed version. When a release has no uploaded artifacts
+(common for some yanked or placeholder versions), a synthesized timestamp is generated internally for sorting purposes
+but is not displayed to the user.
 
 HTTP responses are cached in a local SQLite database via
 [requests-cache](https://requests-cache.readthedocs.io/en/stable/) to avoid redundant network calls on repeated runs.

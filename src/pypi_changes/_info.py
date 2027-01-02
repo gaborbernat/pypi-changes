@@ -147,6 +147,8 @@ def _merge_with_index_server(
     for pkg in index_info.packages:
         if pkg.version is not None:  # some Artifactory might not set this for .egg-info uploads, ignore those
             release: Release = {"packagetype": pkg.package_type, "version": pkg.version, "upload_time_iso_8601": None}
+            if pkg.is_yanked:
+                release["yanked"] = True
             index_releases[pkg.version].append(release)
 
     if missing := {ver: values for ver, values in index_releases.items() if ver not in releases}:

@@ -4,7 +4,7 @@ __lazy_modules__ = ["packaging.version"]
 
 from typing import TYPE_CHECKING, TypedDict, cast
 
-from packaging.version import Version
+from packaging.version import InvalidVersion, Version
 
 if TYPE_CHECKING:
     from datetime import datetime
@@ -17,6 +17,7 @@ class Release(TypedDict, total=False):
     version: str
     upload_time_iso_8601: datetime | None
     synthesized: bool
+    yanked: bool
 
 
 class Project(TypedDict):
@@ -50,11 +51,22 @@ class Package:
     def last_release(self) -> Release | None:
         if self.info is None or not self.info["releases"]:
             return None
-        for version_str, releases in self.info["releases"].items():
-            version = Version(version_str)
-            if not version.is_devrelease and not version.is_prerelease:
-                return releases[0]
-        return next(iter(self.info["releases"].values()))[0]
+        candidates = {
+            version: available
+            for version, releases in self.info["releases"].items()
+            if (available := next((release for release in releases if not release.get("yanked")), None)) is not None
+        }
+        if not candidates:  # None means no release data, so still name the newest release when all are yanked
+            return next(iter(self.info["releases"].values()))[0]
+        stable = (release for version, release in candidates.items() if self._is_stable(version))
+        return next(stable, next(iter(candidates.values())))
+
+    @staticmethod
+    def _is_stable(version: str) -> bool:
+        try:
+            return not Version(version).is_prerelease  # development releases count as pre-releases
+        except InvalidVersion:
+            return False
 
     @property
     def current_release(self) -> Release:

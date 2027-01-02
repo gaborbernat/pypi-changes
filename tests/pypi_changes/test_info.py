@@ -154,7 +154,9 @@ def test_info_pypi_server_timeout(
 
 def test_merge_with_pypi(mocker: MockerFixture) -> None:
     versions = [("2", "sdist"), ("1", "sdist"), (None, None), ("3", "wheel")]
-    packages = [mocker.create_autospec(DistributionPackage, version=v, package_type=t) for v, t in versions]
+    packages = [
+        mocker.create_autospec(DistributionPackage, version=v, package_type=t, is_yanked=v == "2") for v, t in versions
+    ]
     page = mocker.create_autospec(ProjectPage, packages=packages)
     client = mocker.create_autospec(PyPISimple, spec_set=True)
     client.get_project_page.return_value = page
@@ -165,6 +167,6 @@ def test_merge_with_pypi(mocker: MockerFixture) -> None:
     assert result == {
         "0": [{"packagetype": "sdist", "upload_time_iso_8601": None, "version": "0"}],
         "1": [{"packagetype": "sdist", "upload_time_iso_8601": None, "version": "1"}],
-        "2": [{"packagetype": "sdist", "upload_time_iso_8601": None, "version": "2"}],
+        "2": [{"packagetype": "sdist", "upload_time_iso_8601": None, "version": "2", "yanked": True}],
         "3": [{"packagetype": "wheel", "upload_time_iso_8601": None, "version": "3"}],
     }
